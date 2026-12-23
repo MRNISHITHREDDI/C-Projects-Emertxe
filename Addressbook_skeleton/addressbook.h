@@ -2,6 +2,7 @@
 #define CONTACT_H
 #include<stdio.h>
 #include<string.h>
+#include<ctype.h>
 
 
 struct Contact{
@@ -19,6 +20,7 @@ struct AddressBook {
 
 int validation_name(char *name);
 int validation_phone(struct AddressBook *addressBook,char *phone);
+int display(struct AddressBook *addressBook,int i);
 void add_contact(struct AddressBook *addressBook);
 void search_contact(struct AddressBook *addressBook);
 void edit_contact(struct AddressBook *addressBook);
