@@ -18,7 +18,7 @@ struct AddressBook {
 };
 
 int validation_name(char *name);
-int validation_phone(char *name);
+int validation_phone(struct AddressBook *addressBook,char *phone);
 void add_contact(struct AddressBook *addressBook);
 void search_contact(struct AddressBook *addressBook);
 void edit_contact(struct AddressBook *addressBook);

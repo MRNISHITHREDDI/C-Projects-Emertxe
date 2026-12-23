@@ -10,7 +10,7 @@ int validation_name(char name[]){
     return 0;
 }
 
-int validation_phone(char phone[]){
+int validation_phone(struct AddressBook *addressBook,char phone[]){
     int phone_digits = strlen(phone);
     if(phone_digits == 10){
         for(int i=0;phone[i];i++){
@@ -18,10 +18,10 @@ int validation_phone(char phone[]){
               return 1;  
             }
             
-            for(int i=0;i<addressBook.contactCount;i++){
-                if(strcmp(addressBook.phone[i],phone) == 0){
+            for(int i=0;i<addressBook->contactCount;i++){
+                if(strcmp(addressBook->contacts[i].phone,phone) == 0){
                     printf("phone number is already present");
-                        return 1;
+                    return 1;
                 }
             }
         }
@@ -61,7 +61,7 @@ void add_contact(struct AddressBook *addressBook)
     do{
         printf("Enter Phone Number : ");
         scanf(" %[^\n]",phone);
-        phone_result = validation_phone(phone);
+        phone_result = validation_phone(addressBook,phone);
     }while(phone_result != 0);
     
     
@@ -74,9 +74,9 @@ void add_contact(struct AddressBook *addressBook)
     }while(email_result != 0);
 
     // Inserting Contact to Contacts Book
-    strcpy(addressBook->contacts.name[addressBook->contactCount],name);
-    strcpy(addressBook->contacts.phone[addressBook->contactCount],phone);
-    strcpy(addressBook->contacts.email[addressBook->contactCount],email);
+    strcpy(addressBook->contacts[addressBook->contactCount].name,name);
+    strcpy(addressBook->contacts[addressBook->contactCount].phone,phone);
+    strcpy(addressBook->contacts[addressBook->contactCount].email,email);
 
     // Incrementing Contact Count after adding
     addressBook->contactCount += 1;
