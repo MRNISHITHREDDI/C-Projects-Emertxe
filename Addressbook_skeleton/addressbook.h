@@ -1,5 +1,8 @@
 #ifndef CONTACT_H
 #define CONTACT_H
+#define SUCCESS_TEXT "\033[1;32m" // Bold Green
+#define DANGER_TEXT  "\033[1;31m" // Bold Red
+#define RESET        "\033[0m" // REST
 #include<stdio.h>
 #include<string.h>
 #include<ctype.h>
@@ -20,11 +23,13 @@ struct AddressBook {
 
 int validation_name(char *name);
 int validation_phone(struct AddressBook *addressBook,char *phone);
+int validation_email(struct AddressBook *addressBook,char *email);
 int display(struct AddressBook *addressBook,int i);
 void add_contact(struct AddressBook *addressBook);
 void search_contact(struct AddressBook *addressBook);
 void edit_contact(struct AddressBook *addressBook);
 void delete_contact(struct AddressBook *addressBook);
 void list_contacts(struct AddressBook *addressBook);
+void save_contacts(struct AddressBook *addressBook);
 
 #endif

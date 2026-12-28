@@ -39,6 +39,7 @@ int main()
 		list_contacts(&addressBook);
 		break;
 	    case 6:
+		save_contacts(&addressBook);
 		printf("Saving and Exiting...\n");
 		break;
 	    default:
