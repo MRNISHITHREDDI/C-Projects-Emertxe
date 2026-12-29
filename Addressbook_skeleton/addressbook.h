@@ -31,5 +31,6 @@ void edit_contact(struct AddressBook *addressBook);
 void delete_contact(struct AddressBook *addressBook);
 void list_contacts(struct AddressBook *addressBook);
 void save_contacts(struct AddressBook *addressBook);
+void fetch_contacts(struct AddressBook *addressBook);
 
 #endif
