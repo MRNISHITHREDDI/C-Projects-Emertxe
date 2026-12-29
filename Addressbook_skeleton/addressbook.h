@@ -25,6 +25,8 @@ int validation_name(char *name);
 int validation_phone(struct AddressBook *addressBook,char *phone);
 int validation_email(struct AddressBook *addressBook,char *email);
 int display(struct AddressBook *addressBook,int i);
+int search_validation_phone(struct AddressBook *addressBook,char *search_phone);
+int search_validation_email(struct AddressBook *addressBook,char *search_email);
 void add_contact(struct AddressBook *addressBook);
 void search_contact(struct AddressBook *addressBook);
 void edit_contact(struct AddressBook *addressBook);
