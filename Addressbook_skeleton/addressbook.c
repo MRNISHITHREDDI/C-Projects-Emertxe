@@ -101,6 +101,7 @@ int display(struct AddressBook *addressBook,int i){
 
 void add_contact(struct AddressBook *addressBook)
 {
+    
     char name[50];
     int name_result;
     do{
@@ -331,9 +332,7 @@ void delete_contact(struct AddressBook *addressBook)
         scanf(" %s",confirmation);
         if(strcmp(confirmation,"Yes") == 0){
             for(int i=delete_index;i<addressBook->contactCount-1;i++){
-                strcpy(addressBook->contacts[i].name,addressBook->contacts[i+1].name);
-                strcpy(addressBook->contacts[i].phone,addressBook->contacts[i+1].phone);
-                strcpy(addressBook->contacts[i].email,addressBook->contacts[i+1].email);
+                addressBook->contacts[i].name = addressBook->contacts[i+1];
             }
             printf(SUCCESS_TEXT"\nContact deleted successfully.\n"RESET);
             addressBook->contactCount -=1;
@@ -413,7 +412,6 @@ void list_contacts(struct AddressBook *addressBook)
 void save_contacts(struct AddressBook *addressBook){
     FILE *fptr = fopen("database.csv","w");
     // Operations 
-
     if(fptr == NULL){
         printf(DANGER_TEXT"\nFile Opening Failed.\n"RESET);
         return;
