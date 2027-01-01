@@ -332,7 +332,7 @@ void delete_contact(struct AddressBook *addressBook)
         scanf(" %s",confirmation);
         if(strcmp(confirmation,"Yes") == 0){
             for(int i=delete_index;i<addressBook->contactCount-1;i++){
-                addressBook->contacts[i].name = addressBook->contacts[i+1];
+                addressBook->contacts[i] = addressBook->contacts[i+1];
             }
             printf(SUCCESS_TEXT"\nContact deleted successfully.\n"RESET);
             addressBook->contactCount -=1;
